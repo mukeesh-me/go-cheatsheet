@@ -1,7 +1,9 @@
 package site
 
 import (
+	"go/build"
 	"net/url"
+	"path/filepath"
 	"strings"
 )
 
@@ -21,6 +23,23 @@ func NewLinkChecker(spec *Spec) (*LinkChecker, error) {
 		lc.std[p.ImportPath] = true
 	}
 	return lc, nil
+}
+
+// IsCommand reports whether path is a command of the Go distribution, such as cmd/go or
+// cmd/gofmt: a package main in $GOROOT/src/cmd. pkg.go.dev shows their documentation, and
+// LoadAPI reads its headings (hdr- anchors) from GOROOT.
+func IsCommand(path string) bool {
+	name, ok := strings.CutPrefix(path, "cmd/")
+	if !ok || name == "" {
+		return false
+	}
+	for _, el := range strings.Split(name, "/") {
+		if el == "internal" || el == "vendor" || el == "testdata" {
+			return false
+		}
+	}
+	bp, err := build.Default.ImportDir(filepath.Join(build.Default.GOROOT, "src", filepath.FromSlash(path)), 0)
+	return err == nil && bp.Name == "main"
 }
 
 // Unchecked lists official pages whose anchors the build cannot check offline.
@@ -51,8 +70,8 @@ func (lc *LinkChecker) Check(href string) string {
 		return ""
 	case u.Host == "pkg.go.dev":
 		path := strings.Trim(u.Path, "/")
-		if !lc.std[path] {
-			return "not a public standard library package: " + path
+		if !lc.std[path] && !IsCommand(path) {
+			return "not a public standard library package or a command in cmd/: " + path
 		}
 		if u.Fragment == "" {
 			return ""

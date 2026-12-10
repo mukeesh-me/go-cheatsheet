@@ -43,6 +43,7 @@ func run(withSnippets bool, from string) error {
 		{"checksymbols", "Keywords, operators, and punctuation", func() (*site.Result, error) { return checks.Symbols(root) }},
 		{"checkbuiltins", "Predeclared names and package unsafe", func() (*site.Result, error) { return checks.Builtins(root) }},
 		{"checkhelpers", "Core helper package API and fmt verbs", func() (*site.Result, error) { return checks.Helpers(root) }},
+		{"checktoolchain", "Toolchain pages: go commands, directives, ports, test forms, variables", func() (*site.Result, error) { return checks.Toolchain(root) }},
 		{"checkentries", "Entries that follow the entry contract", func() (*site.Result, error) { return checks.Entries(root, nil) }},
 	}
 	if withSnippets {

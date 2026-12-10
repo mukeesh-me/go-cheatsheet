@@ -218,12 +218,29 @@ func checkEntry(p *site.Page, sec site.Section, r *site.Result) bool {
 	return len(errs) == 0
 }
 
+// tableCells splits a table row at each "|" that is not escaped as "\|". An escaped pipe
+// becomes "|" in the cell, as in the rendered table.
 func tableCells(row string) []string {
-	var cells []string
-	for _, c := range strings.Split(strings.Trim(strings.TrimSpace(row), "|"), "|") {
-		cells = append(cells, strings.TrimSpace(c))
+	row = strings.TrimSpace(row)
+	row = strings.TrimPrefix(row, "|")
+	if strings.HasSuffix(row, "|") && !strings.HasSuffix(row, "\\|") {
+		row = row[:len(row)-1]
 	}
-	return cells
+	var cells []string
+	var cell strings.Builder
+	for i := 0; i < len(row); i++ {
+		switch {
+		case row[i] == '\\' && i+1 < len(row) && row[i+1] == '|':
+			cell.WriteByte('|')
+			i++
+		case row[i] == '|':
+			cells = append(cells, strings.TrimSpace(cell.String()))
+			cell.Reset()
+		default:
+			cell.WriteByte(row[i])
+		}
+	}
+	return append(cells, strings.TrimSpace(cell.String()))
 }
 
 // checkWriting applies the writing rules of SPEC.md section 8.5 to the prose of a page.

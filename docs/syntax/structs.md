@@ -244,7 +244,7 @@ for _, tt := range tests {
 
 <DocLink href="https://go.dev/ref/spec#Struct_types" />
 
-## Field tags {#field-tags}
+## Struct tags (field tags) {#field-tags}
 
 A struct tag is a string after a field. Packages such as `encoding/json` read it through `reflect`.
 

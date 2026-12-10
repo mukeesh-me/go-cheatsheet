@@ -204,7 +204,7 @@ example.com/other/        cannot import example.com/app/internal/store
 
 **Watch out:** The `go` command enforces this rule, not the language specification.
 
-<DocLink href="https://go.dev/doc/go1.4#internalpackages" />
+<DocLink href="https://pkg.go.dev/cmd/go#hdr-Internal_packages" />
 
 ## Package names {#package-names}
 

@@ -340,4 +340,4 @@ go fmt ./...      # formats all packages of the module
 
 **Watch out:** `gofmt` uses tabs for indentation and spaces for alignment. It does not limit the line length.
 
-<DocLink href="https://pkg.go.dev/go/format" />
+<DocLink href="https://pkg.go.dev/cmd/gofmt" />

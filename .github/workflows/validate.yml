@@ -25,6 +25,7 @@ jobs:
       # phase (SPEC.md section 14). Remove a check from this list when its phase ends;
       # from then on a gap fails the build.
       #   Phase 1 ends: checksyntaxmap checksymbols   Phase 2 ends: checkbuiltins checkhelpers
+      #   Phase 3 ends: checktoolchain
       GAPS_ALLOWED: ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,6 +53,7 @@ jobs:
         run: |
           test -z "$(gofmt -l tools)" || { gofmt -l tools; echo "tools are not gofmt-formatted"; exit 1; }
           go -C tools vet ./...
+          go -C tools test ./...
           go -C tools build -o bin/ ./cmd/...
 
       # Each check writes its result to results/ for the coverage page.
@@ -59,7 +61,7 @@ jobs:
         run: |
           mkdir -p results
           status=0
-          for check in checksnippets checkentries checksyntaxmap checksymbols checkbuiltins checkhelpers; do
+          for check in checksnippets checkentries checksyntaxmap checksymbols checkbuiltins checkhelpers checktoolchain; do
             flags="-quiet"
             case " $GAPS_ALLOWED " in *" $check "*) flags="$flags -allow-gaps" ;; esac
             echo "::group::$check $flags"

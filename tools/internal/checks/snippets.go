@@ -68,6 +68,8 @@ func Snippets(root string, paths []string) (*site.Result, error) {
 				r.Errorf("%s: unknown words in the fence: %v", where, b.Fence.Unknown)
 			case b.Fence.Lang == "go" || b.Fence.Lang == "gomod":
 				jobs = append(jobs, job{p, b})
+			case b.Fence.Lang == "sh" && hasGoCommand(b.Code):
+				jobs = append(jobs, job{p, b})
 			}
 		}
 	}
@@ -95,6 +97,11 @@ func Snippets(root string, paths []string) (*site.Result, error) {
 	return r, nil
 }
 
+// hasGoCommand reports whether an sh snippet runs go or gofmt, so that checkShell applies.
+func hasGoCommand(code string) bool {
+	return regexp.MustCompile(`(?m)(^|[\s;&|])(go|gofmt)\s`).MatchString(code)
+}
+
 func checkBlock(p *site.Page, b site.Block) []string {
 	var errs []string
 	if b.N > maxSnippetLines {
@@ -115,6 +122,8 @@ func checkBlock(p *site.Page, b site.Block) []string {
 		dir = real
 	}
 	switch {
+	case b.Fence.Lang == "sh":
+		return append(errs, checkShell(b.Code)...)
 	case b.Fence.Lang == "gomod":
 		return append(errs, checkGomod(dir, b.Code)...)
 	case b.Fence.Kind == "body":

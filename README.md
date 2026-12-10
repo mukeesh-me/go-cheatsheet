@@ -2,7 +2,7 @@
 
 A static reference website for the Go 1.27 language and toolchain: every syntax form, built-in, and core helper package on dense lookup pages, plus an index of the standard library. Each entry links to the Go specification or to pkg.go.dev. [SPEC.md](SPEC.md) is the build contract.
 
-Tools prove completeness. Each EBNF production of the specification, each keyword and operator, each predeclared name, and each function of the core helper packages must have an entry, and CI reports what is missing. Every snippet compiles, and most run, on Go 1.27 in CI.
+Tools prove completeness. Each EBNF production of the specification, each keyword and operator, each predeclared name, each function of the core helper packages, and each go command, `go.mod` directive, port, and environment variable must have an entry, and CI reports what is missing. Every snippet compiles, and most run, on Go 1.27 in CI.
 
 ## Requirements
 
@@ -41,6 +41,16 @@ tools/bin/checksyntaxmap    # each EBNF production of the specification has an e
 tools/bin/checksymbols      # each keyword, operator, and punctuation token has a row
 tools/bin/checkbuiltins     # each predeclared name and each name of package unsafe has an entry
 tools/bin/checkhelpers      # each function, type, and method of fmt, strings, strconv, slices, maps, errors, cmp
+tools/bin/checktoolchain    # each go command, go.mod and go.work directive, GOOS and GOARCH, test form, and variable
+go -C tools test ./...      # unit tests of the tools
+```
+
+`checktoolchain` takes its lists from Go 1.27 itself: `go help` (commands of `go`, `go mod`, and `go work`), the `go.mod` parser that the go command vendors (directives), `go tool dist list` (ports), and `go help environment` (variables). The other lists (common flags, version queries, build directives, test forms, runtime variables) are fixed in `tools/internal/checks/toolchain.go` from SPEC.md section 7.4. A name counts when it is in inline code in a `##` heading or in the Form column of a table on its page.
+
+One check needs the network, so CI runs it on a schedule (`.github/workflows/links.yml`, every Monday) and not on pull requests:
+
+```sh
+tools/bin/checklinks        # fetch every external link (pkg.go.dev, go.dev) and check each #fragment
 ```
 
 `checksnippets` and `checkentries` also accept Markdown paths, to check only those pages:
@@ -87,7 +97,7 @@ VITEPRESS_BASE=/go-cheatsheet/ npm run build
 
 The base path is set automatically: `/<repository-name>/` for a project site, `/` for a `<owner>.github.io` repository. For a custom domain, add the repository variable `SITE_BASE` with the value `/`.
 
-`validate.yml` runs the same checks on each pull request.
+`validate.yml` runs the same checks on each pull request. `links.yml` checks the external links every Monday; run it by hand from the **Actions** tab after a large change.
 
 ## Update the vendored specification
 
@@ -136,7 +146,8 @@ Snippet fences (SPEC.md section 8.3):
 | `go` | A complete file. `gofmt`, `go vet`, `go build`; a `package main` with an output comment runs three times and the output must match. A file that imports `testing` runs with `go test`. |
 | `go norun` | Not run. The first line is a comment with the reason. With `// norun: does not compile`, a `// error: <text>` line is required, and the tool confirms that the compiler rejects the snippet with that text. |
 | `gomod` | A `go.mod` (or a `go.work`, when it has a `use` directive), parsed with `go mod edit -json` or `go work edit -json`. |
-| `sh`, `text` | Not checked. |
+| `sh` | Each `go` and `gofmt` command line is checked, not run: the subcommand must exist, and each flag must appear in its `go help` text. |
+| `text` | Not checked. |
 
 A page with `race: true` in its frontmatter runs its snippets with `-race`.
 
@@ -149,5 +160,6 @@ Writing rules (the tools enforce the first three):
 - Mark a statement you could not verify with `<!-- VERIFY -->`. It counts as a gap, and the project is done only when none remain.
 - Use active voice and simple words, one idea per sentence (ASD-STE100). Use the terms of the Go specification.
 - Mark `gc` or runtime behavior that the specification does not define as "Implementation detail".
+- Link official pages: `https://go.dev/ref/spec#...` and `https://pkg.go.dev/...` (standard library packages and commands such as `cmd/go#hdr-...`) are checked offline; `go.dev/ref/mod`, `go.dev/doc`, `go.dev/wiki`, and `go.dev/blog` links are checked by `checklinks`.
 - Check every version statement against the release notes at <https://go.dev/doc/devel/release>, not memory.
 - Write all text and snippets as original work. Link to the official documentation; do not copy it.

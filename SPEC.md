@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document status | Draft for build |
-| Specification version | 1.0 |
+| Document status | Built (Phases 0 to 3 complete) |
+| Specification version | 1.1 (see the change log at the end) |
 | Date | 10 December 2026 |
 | Target Go version | 1.27 (released August 2026) |
 | Hosting | GitHub Pages (static) |
@@ -136,9 +136,10 @@ go-core-reference/
     coverage.md                 # Generated coverage report
   data/
     go-spec-1.27.html           # Vendored Go specification, with source and license note
-    syntax-map.yaml             # Specification production to page anchor
-    symbols.yaml                # Token and keyword to page anchor
-    stdlib-categories.yaml      # Top-level path element to category
+    syntax-map.json             # Specification production to page anchor
+    symbols.json                # Token and keyword to page anchor
+    stdlib-categories.json      # Top-level path element to category
+    builtins.json               # Predeclared name to page anchor
   tools/
     go.mod                      # Separate module for the tools
     cmd/
@@ -147,13 +148,18 @@ go-core-reference/
       checkhelpers/
       checksyntaxmap/
       checksymbols/
+      checkentries/             # Entry contract, writing rules, official links
+      checktoolchain/           # Section 7.4 coverage
+      checklinks/               # External links, online (scheduled)
       genstdlib/
       gensymbols/
+      genbuiltins/              # Built-ins A to Z page
       gencoverage/
       updatespec/               # Downloads a new copy of the specification
   .github/workflows/
     validate.yml
     deploy.yml
+    links.yml                   # Weekly external link check
   package.json
   package-lock.json
   PROGRESS.md
@@ -161,7 +167,7 @@ go-core-reference/
   LICENSE
 ```
 
-Note: the tools read YAML. Use JSON instead of YAML for the `data/` files if a standard-library-only parser is required. Record the decision in `PROGRESS.md`.
+Note: the Go standard library has no YAML parser, so the `data/` files are JSON (`syntax-map.json`, `symbols.json`, `builtins.json`, `stdlib-categories.json`). The repository root is the project folder itself.
 
 ---
 
@@ -184,18 +190,18 @@ Each page covers one topic. Each `##` heading on a page is one entry. The list o
 | **Arrays** | Declaration, literals, `[...]T{...}`, indexed elements, value semantics (copy on assignment), comparison, `len`, multi-dimensional arrays, pointer to array |
 | **Slices** | Slice literal, `make([]T, len)`, `make([]T, len, cap)`, slice expressions `a[low:high]`, full slice expressions `a[low:high:max]`, `append` (one value, many values, `s...`), `copy`, `len` and `cap`, nil slice and empty slice, shared backing array, growth, 2-D slices, `clear`, delete and insert idioms (and the `slices` package), slice to array conversion |
 | **Maps** | Map literal, `make(map[K]V)`, `make(map[K]V, hint)`, read, comma-ok read, write, `delete`, `clear`, `len`, iteration order is random, write to a nil map panics, key types must be comparable, map of structs (field not addressable), sets with `map[K]struct{}` |
-| **Structs** | Type definition, fields, grouped fields, embedded fields, promoted fields and methods, anonymous structs, keyed and positional literals, field tags, comparison, empty struct `struct{}`, automatic dereference through a pointer, struct copy semantics |
-| **Pointers** | `*T`, `&x`, `*p`, `new(T)`, `new` with an expression (verify version), `nil`, no pointer arithmetic, pointer to struct, pointer receivers, when to use a pointer |
+| **Structs** | Type definition, fields, grouped fields, embedded fields, promoted fields and methods, anonymous structs, keyed and positional literals, field tags, comparison, empty struct `struct{}`, automatic dereference through a pointer, struct copy semantics, struct literal keys that name promoted fields (Go 1.27) |
+| **Pointers** | `*T`, `&x`, `*p`, `new(T)`, `new` with an expression (Go 1.26), `nil`, no pointer arithmetic, pointer to struct, pointer receivers, when to use a pointer |
 | **Conditionals and switch** | `if`, `if` with a short statement, `else if`, `else`, expression `switch`, `switch` with a short statement, `switch` with no condition, many values in one `case`, `fallthrough`, `default` |
 | **Loops** | Three-clause `for`, condition-only `for`, infinite `for`, `for range` over slice, array, pointer to array, string, map, channel, integer, and iterator functions, `for range` with no variables, per-iteration loop variables (depends on the `go` version in `go.mod`), `break`, `continue`, labels, `goto` |
 | **Functions** | Declaration, grouped parameter types, multiple results, named results and bare `return`, variadic parameters `...T`, call with `s...`, function types, function values, closures, anonymous function called at once, recursion, no default values and no overloading |
 | **defer, panic, and recover** | `defer` (LIFO order, arguments evaluated at once, change of named results), `defer` in loops, `panic`, `recover` (only in a deferred function), re-panic, runtime panics (index, nil map, nil pointer, type assertion) |
 | **Methods** | Value receivers, pointer receivers, method sets, method values `x.M`, method expressions `T.M` and `(*T).M`, methods on non-struct types, the rule that the type must be in the same package, generic methods (Go 1.27) |
 | **Interfaces** | Declaration, implicit implementation, embedded interfaces, `any`, type assertion `x.(T)`, comma-ok assertion, type switch (with binding, many types in one case, `nil` case), nil interface and interface that holds a nil pointer, compile-time check `var _ I = (*T)(nil)`, `comparable`, common interfaces (`error`, `fmt.Stringer`, `io.Reader`, `io.Writer`) |
-| **Generics** | Type parameters on functions, type parameters on types, type parameters on methods (Go 1.27), constraints as interfaces, type sets, `~T`, unions `A \| B`, `any` and `comparable`, `cmp.Ordered`, type inference, explicit instantiation, generic type aliases, core-type rules, self-referential constraints (verify version) |
+| **Generics** | Type parameters on functions, type parameters on types, type parameters on methods (Go 1.27), constraints as interfaces, type sets, `~T`, unions `A \| B`, `any` and `comparable`, `cmp.Ordered`, type inference (including the wider function type inference of Go 1.27), explicit instantiation, generic type aliases, operations allowed on type parameters (Go 1.25 removed core types from the specification), self-referential constraints (Go 1.26) |
 | **Errors** | The `error` interface, `errors.New`, `fmt.Errorf` with `%w` (one and many `%w`), `errors.Is`, `errors.As`, `errors.Join`, `errors.Unwrap`, sentinel errors, custom error types, `if err != nil` pattern, wrapping conventions |
 | **Goroutines and channels** | `go` statement, unbuffered and buffered channels, send, receive, comma-ok receive, `close`, `range` over a channel, directional types `chan<- T` and `<-chan T`, behavior table for nil and closed channels, `select` (with `default`, many cases, timeout), common patterns (worker pool, fan-out, fan-in, done channel) |
-| **Synchronization** | `sync.WaitGroup` (including `WaitGroup.Go`, verify version), `sync.Mutex`, `sync.RWMutex`, `sync.Once`, `sync.OnceFunc` and related, `sync/atomic` types, `context` cancellation and timeouts, deadlocks, goroutine leaks, data races and `-race`, a short summary of the memory model with a link |
+| **Synchronization** | `sync.WaitGroup` (including `WaitGroup.Go`, Go 1.25), `sync.Mutex`, `sync.RWMutex`, `sync.Once`, `sync.OnceFunc` and related, `sync/atomic` types, `context` cancellation and timeouts, deadlocks, goroutine leaks, data races and `-race`, a short summary of the memory model with a link |
 | **Packages and imports** | `import "p"`, grouped imports, alias import, dot import, blank import `_`, import paths, `internal` packages, package name conventions, `init()` and import side effects, circular imports are not allowed |
 | **Reflection and unsafe** | Short entries with links only: `reflect.TypeOf`, `reflect.ValueOf`, struct tags with `reflect`, `unsafe.Pointer` rules. Mark them as advanced. |
 
@@ -236,7 +242,7 @@ Scope note: In Go, the toolchain defines part of the daily syntax: `go.mod` dire
 | Page | Entries |
 |---|---|
 | **go command** | `go run`, `go build`, `go install`, `go test`, `go vet`, `go fmt`, `go mod` (`init`, `tidy`, `download`, `edit`, `why`, `graph`, `vendor`), `go get`, `go list`, `go doc`, `go env`, `go generate`, `go work`, `go tool`, `go fix`, `go clean`, `go version`. Common flags: `-race`, `-cover`, `-run`, `-bench`, `-count`, `-v`, `-tags`, `-ldflags "-X ..."`, `-trimpath`, `-o` |
-| **go.mod** | `module`, `go`, `toolchain`, `require` (direct and `// indirect`), `replace`, `exclude`, `retract`, `tool`, `godebug`, `ignore` (verify version). Version query forms for `go get` (`@latest`, `@v1.2.3`, `@commit`, `@none`). |
+| **go.mod** | `module`, `go`, `toolchain`, `require` (direct and `// indirect`), `replace`, `exclude`, `retract`, `tool`, `godebug`, `ignore` (Go 1.25). Version query forms for `go get` (`@latest`, `@v1.2.3`, `@commit`, `@none`). |
 | **go.work** | `go`, `use`, `replace`, `go work init`, `go work use`, `go work sync` |
 | **Build constraints and directives** | `//go:build` expressions (`&&`, `\|\|`, `!`, parentheses), file name suffixes (`_linux.go`, `_amd64.go`, `_test.go`), `//go:embed` (string, `[]byte`, `embed.FS`, patterns), `//go:generate`, `//go:debug`, `//line`, compiler directives (`//go:noinline` and others, link only), `import "C"` for cgo (link only) |
 | **Testing** | `_test.go` files, `TestXxx(t *testing.T)`, `t.Run` subtests, table-driven tests, `t.Helper`, `t.Cleanup`, `t.Parallel`, `t.Context`, `t.TempDir`, `BenchmarkXxx` with `b.Loop`, `ExampleXxx` with `// Output:` and `// Unordered output:`, `FuzzXxx`, `TestMain`, external test packages (`package p_test`) |
@@ -249,7 +255,7 @@ One page: `docs/stdlib.md`. `genstdlib` generates it. Do not write it by hand.
 
 1. Run `go list -json std` with the Go 1.27 toolchain.
 2. Remove paths that contain `internal` or `vendor`, and paths that start with `cmd/`.
-3. Group packages by the first element of the import path (for example `crypto`, `encoding`, `net`). `data/stdlib-categories.yaml` gives each group a category name. The tool fails if a group has no category.
+3. Group packages by the first element of the import path (for example `crypto`, `encoding`, `net`). `data/stdlib-categories.json` gives each group a category name. The tool fails if a group has no category.
 4. Each row has: import path, one-line purpose (the first sentence of the package documentation), and a link to `https://pkg.go.dev/<import path>`.
 5. Mark a package as "Deprecated" when its documentation has a `Deprecated:` paragraph.
 6. Mark packages that work on only some platforms with the platform names.
@@ -350,7 +356,7 @@ Each code block has two copy buttons:
 Lookup speed depends on search. Default search tokenizers usually remove punctuation, so a search for `:=`, `<-`, `&^`, or `~` can return no results. Fix this with two rules:
 
 1. **Symbol names in headings.** Each entry heading that has a symbol also has its name in words, for example "Short variable declaration (`:=`)", "Receive operator (`<-`)", and "Bit clear (`&^`)".
-2. **Symbol index page.** `docs/symbols.md` lists every operator, punctuation token, and keyword. Each row has: the token, its name in words, and a link to its entry. `gensymbols` generates the page from `data/symbols.yaml`. `checksymbols` confirms that each token in package `go/token` for Go 1.27 has a row.
+2. **Symbol index page.** `docs/symbols.md` lists every operator, punctuation token, and keyword. Each row has: the token, its name in words, and a link to its entry. `gensymbols` generates the page from `data/symbols.json`. `checksymbols` confirms that each token in package `go/token` for Go 1.27 has a row.
 
 Test search with this list before Phase 1 ends. Each query must return the correct entry in the first three results:
 
@@ -363,15 +369,18 @@ Test search with this list before Phase 1 ends. Each query must return the corre
 | Tool | Check | Source of truth |
 |---|---|---|
 | `checksyntaxmap` | Each EBNF production in the Go 1.27 specification maps to a page anchor, or is marked `internal` with a reason. Lexical helper productions (for example `decimal_digit`) can map to one shared entry. | `data/go-spec-1.27.html` |
-| `checksymbols` | Each keyword, operator, and punctuation token has a row in `symbols.yaml` and a valid anchor. | `go/token` on Go 1.27 (`IsKeyword`, `IsOperator`) |
+| `checksymbols` | Each keyword, operator, and punctuation token has a row in `symbols.json` and a valid anchor. | `go/token` on Go 1.27 (`IsKeyword`, `IsOperator`) |
 | `checkbuiltins` | Each name in the universe scope and each name in package `unsafe` has an entry. | `go/types` (`types.Universe`, `types.Unsafe`) |
 | `checkhelpers` | Each exported function, type, and method of the packages in section 7.3 has an entry. Each `fmt` verb in the package documentation has a row. | `go/importer` in source mode, and `go doc` |
-| `checksnippets` | Section 8.3. | Go 1.27 |
+| `checktoolchain` | Each command of `go`, `go mod`, and `go work`, each `go.mod` and `go.work` directive, each GOOS and GOARCH, each variable of `go help environment`, and the fixed lists of section 7.4 appear on their toolchain page. | `go help`, the vendored `modfile` parser, `go tool dist list` |
+| `checkentries` | The entry contract (section 8.1), the writing rules (section 8.5), the `<!-- VERIFY -->` count, and each official link (spec anchors and pkg.go.dev symbols offline). | `data/go-spec-1.27.html`, GOROOT |
+| `checksnippets` | Section 8.3. `sh` blocks: each `go` and `gofmt` command and flag exists. | Go 1.27 |
+| `checklinks` | Each external link answers, and its page has the `#fragment`. Needs the network: runs weekly in `links.yml`, not on pull requests. | The live pages |
 | `genstdlib` | Builds the standard library page. Fails if a top-level path element has no category. | `go list -json std` |
 
 About the specification file: the Go repository keeps the specification in `doc/go_spec.html`. Copy it from the `go1.27.0` tag. Keep the source URL and the license note at the top of the file. `updatespec` downloads a new copy. Commit the file so that the build does not need the network for this check.
 
-`gencoverage` builds `docs/coverage.md`. It shows the result of each check as a percentage and the date of the last run.
+`genbuiltins` builds the Built-ins "A to Z" page from `go/types` and `data/builtins.json`. `gencoverage` builds `docs/coverage.md`. It shows the result of each check as a percentage and the date of the last run.
 
 ---
 
@@ -477,3 +486,12 @@ The project is done when all these conditions are true:
 6. The search test in section 9 passes.
 7. No `<!-- VERIFY -->` marks remain.
 8. The README has complete setup, deployment, and specification update instructions.
+
+---
+
+## Change Log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 10 December 2026 | First version for build. |
+| 1.1 | 10 December 2026 | After the build: JSON data files and the extra tools `checkentries`, `checktoolchain`, `checklinks`, and `genbuiltins` (sections 6 and 10); "core-type rules" replaced by "operations allowed on type parameters", because Go 1.25 removed core types; Go 1.27 language changes added to the Structs and Generics rows; "verify version" marks replaced by the verified versions (section 7). |

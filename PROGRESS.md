@@ -4,15 +4,115 @@ The work log required by SPEC.md section 15. Newest session first.
 
 ## Current phase
 
-**Phase 2: Built-ins and Helpers.** Complete locally. Stopped for owner review (SPEC.md section 15, rule 4). Phase 3 is not started.
+**Phase 3: Toolchain and Standard Library Index.** Complete. All phases of SPEC.md section 14 are done. Stopped for owner review (SPEC.md section 15, rule 4).
 
 | Exit criterion (SPEC.md section 14) | State |
 |---|---|
-| All pages in sections 7.2 and 7.3 | Done: 6 built-in pages (A to Z generated), 6 helper pages |
-| `checkbuiltins` shows 100% | Done: 53/53 |
-| `checkhelpers` shows 100% | Done: 231/231 (200 functions, types, and methods; 22 fmt verbs; counted by the tool) |
+| All pages in section 7.4 | Done: 7 pages, 108 entries |
+| The generated page in section 7.5 | Done: 181 packages |
+| Every standard library package appears with a working link | Done: `checklinks` fetched all 181 package pages online, 0 errors |
 
-Phase 0 items that are still open: the site is not live (needs a GitHub repository and Pages set to "GitHub Actions"), and the one-week owner trial of the entry format did not happen.
+### Definition of done (SPEC.md section 16)
+
+| Condition | State |
+|---|---|
+| 1. Builds locally and deploys to GitHub Pages | Done. The Deploy workflow has deployed every commit of `main` to https://mukeesh-me.github.io/go-cheatsheet/. The Phase 3 commit deploys when it is pushed. |
+| 2. Sidebar, outline, search, light and dark themes, mobile layout | Done: `npm run test:ui` 14/14 |
+| 3. `checksyntaxmap`, `checksymbols`, `checkbuiltins`, `checkhelpers` at 100% | Done: 166/166, 73/73, 53/53, 231/231 (and `checktoolchain` 181/181) |
+| 4. All snippets pass `checksnippets` on Go 1.27 | Done: 602/602 |
+| 5. Standard library index lists every public package with a working link | Done: 181 packages, all links fetched online |
+| 6. Search test of section 9 | Done: 20/20 |
+| 7. No `<!-- VERIFY -->` marks | Done: 0 |
+| 8. README: setup, deployment, specification update | Done |
+
+Open items that only the owner can close:
+
+1. The one-week trial of the entry format (Phase 0, exit criterion 3) did not happen.
+2. SPEC.md section 11, rule 6: add a non-blocking CI job for Go 1.28 when it has a release candidate. On 2026-12-10, https://go.dev/dl/ lists no Go 1.28 release candidate.
+3. SPEC.md version 1.1 applies the changes that the earlier sessions proposed (see the change log at the end of SPEC.md). Revert them if you do not agree.
+4. SPEC.md still has `[OWNER: fill in]` in the Owner field.
+
+## Session 2026-12-10 (4): Phase 3 toolchain and wrap-up
+
+### Pages written
+
+7 new pages in `docs/toolchain/`, 108 entries. Three workers wrote the pages in parallel; the lead built the tools, reviewed every **Watch out** line, and merged.
+
+| Page | Entries | Page | Entries |
+|---|---|---|---|
+| go-command | 25 | build-constraints | 11 |
+| go-mod | 14 | testing | 19 |
+| go-work | 11 | environment | 21 |
+| conventions | 7 | | |
+
+Regenerated: `docs/stdlib.md` (181 packages, unchanged), `docs/symbols.md`, `docs/builtins/a-to-z.md` (unchanged), `docs/coverage.md`.
+
+### Check results
+
+| Check | Result |
+|---|---|
+| `checksnippets` | 602/602 snippets (100%), 0 errors (111 new, including `sh` blocks with go commands) |
+| `checkentries` | 526/526 entries (100%), 0 errors, 0 `<!-- VERIFY -->` marks. 48 notes: go.dev links whose anchors are not checked offline |
+| `checksyntaxmap` | 166/166 (100%), 0 errors |
+| `checksymbols` | 73/73 (100%), 0 errors |
+| `checkbuiltins` | 53/53 (100%), 0 errors |
+| `checkhelpers` | 231/231 (100%), 0 errors |
+| `checktoolchain` (new) | 181/181 (100%), 0 errors |
+| `checklinks` (new, online) | 489/489 external links (100%), 0 errors: every page answers and has its `#fragment`, including the 181 standard library packages |
+| `go -C tools test ./...` (new) | pass |
+| `npm test` | 11/11 pass |
+| `npm run test:search` | 20/20 pass |
+| `npm run test:ui` | 14/14 pass |
+
+Review: the lead read every **Watch out** line of the new pages and tested the doubtful ones with Go 1.27.5. Fixes:
+
+1. `go-command#ldflags-x`: "the linker ignores other types without an error" was wrong. For an `int` variable the link fails (`cannot set with -X: not a var of type string`). A constant is ignored without an error.
+2. `go-command#fmt`: "`go fmt` accepts packages, not files" was wrong (`go fmt main.go` works). It now says that `go fmt` has no `-s` or `-d` flag.
+3. `go-mod#exclude`: "moves to the next higher version" described the behavior before Go 1.16. Since 1.16 the requirement is ignored, and `go mod tidy` can add a higher version (go.dev/ref/mod).
+4. `go-mod#ignore`: "can still be imported" had no source. It now says only what go.dev/ref/mod says: the directive affects package patterns.
+5. `build-constraints#debug`: tested. A repeated or unknown setting is a build error; the directive is valid only in package `main` and test files.
+6. `syntax/structs#field-tags` is now titled "Struct tags (field tags)". The new pages changed the search ranking, and the query "struct tag" no longer found the entry in the first three results.
+
+Confirmed by running code or by the docs: `go env -w` refuses `GODEBUG`, `GOENV`, and `GOROOT`; `go version -json` needs `-m`; subtest names turn spaces into `_`; `T.Setenv` cannot run in parallel tests; `T.Context` is canceled before cleanup functions run; the three `go work` statements (sync, use, replace) match go.dev/ref/mod.
+
+### Decisions
+
+1. **Links to command documentation.** `checkentries` accepts `https://pkg.go.dev/cmd/<command>` for each `package main` in `$GOROOT/src/cmd`, and checks `hdr-` anchors against the command's doc comment in GOROOT. The workarounds of the Phase 1 session are gone: `packages-and-imports#internal-packages` links to `cmd/go#hdr-Internal_packages`, and `program-structure#gofmt` links to `cmd/gofmt`.
+2. **New tool `checktoolchain`** (SPEC.md section 15, rule 1: a tool must confirm coverage). Sources of truth: `go help`, `go help mod`, `go help work` (commands); the `add` methods of the `modfile` package that GOROOT vendors (`go.mod` and `go.work` directives); `go tool dist list` (every GOOS and GOARCH); `go help environment` (variables). Fixed lists from SPEC.md section 7.4: common flags, version queries, build directives, test forms, runtime variables. A name counts in inline code in a heading or in the Form column. It runs in CI; it is not in `GAPS_ALLOWED`.
+3. **`sh` blocks are checked.** Each `go` and `gofmt` line must use a real subcommand, and each flag must appear in `go help <command>` (with `go help build` for build commands and `go help testflag` for `go test` and `go vet`). Commands do not run.
+4. **New tool `checklinks`** fetches each external link and checks the `#fragment` against the `id` attributes of the page. It needs the network, so `.github/workflows/links.yml` runs it every Monday and on demand, not on pull requests. This closes the known gap "links to go.dev/doc/... are not checked".
+5. **Escaped pipes in tables.** `tableCells` now splits only at unescaped `|`, so a Form cell such as `` `\|\|` `` counts as `||`.
+6. **Unit tests for the tools** (`tools/internal/.../*_test.go`) run in CI with `go -C tools test ./...`.
+7. **SPEC.md 1.1.** The proposed changes of the earlier sessions are applied, with a change log at the end of the document.
+8. **No Go 1.28 CI job.** go.dev/dl lists no 1.28 release candidate on 2026-12-10.
+
+### Version facts verified
+
+Sources: the release notes at https://go.dev/doc/go1.N (fetched), `$GOROOT/api/go1.N.txt`, and https://go.dev/doc/godebug.
+
+| Fact | Version | Source |
+|---|---|---|
+| `go doc pkg@version`, `go doc -ex`; `asynctimerchan` setting removed | 1.27 | go1.27 notes |
+| `go fix` rebuilt; `go mod init` writes the previous release in the `go` line; `T.ArtifactDir` and `go test -artifacts` | 1.26 | go1.26 notes |
+| `ignore` directive; container-aware `GOMAXPROCS`; `go doc -http`; `testing/synctest`; `T.Output`, `T.Attr` | 1.25 | go1.25 notes, `api/go1.25.txt` |
+| `tool` directive, `go get -tool`; `GOAUTH`, `GOFIPS140`; `b.Loop`, `T.Context`, `T.Chdir` | 1.24 | go1.24 notes, `api/go1.24.txt` |
+| `godebug` directive in `go.mod` and `go.work`; `go telemetry`; `go env -changed`; `go mod tidy -diff` | 1.23 | go1.23 notes |
+| `go work vendor` | 1.22 | go1.22 notes |
+| `toolchain` directive and `GOTOOLCHAIN`; strict `go` line; `//go:debug` | 1.21 | go1.21 notes, go.dev/doc/toolchain, go.dev/doc/godebug |
+| `go build -cover`, `GOCOVERDIR`, `go test -skip` | 1.20 | go1.20 notes |
+| `unix` build tag; `GOMEMLIMIT` | 1.19 | go1.19 notes |
+| Workspaces (`go work`), fuzzing (`testing.F`), `GOAMD64`, `//go:embed` `all:` prefix | 1.18 | go1.18 notes, `api/go1.18.txt` |
+
+### Failed checks
+
+None.
+
+### Known gaps
+
+- CI runs the snippets on one platform (linux/amd64). Snippets with build constraints accept both linux and darwin.
+- Sizes and alignments: as in the Phase 2 session.
+- `go.dev/ref/mod`, `go.dev/doc`, and `go.dev/wiki` anchors are checked online by `checklinks` only (weekly), not on each pull request.
+- Two Conventions entries link to the nearest Effective Go section, because Effective Go has no heading for them: functional options (`#functions`) and useful zero values (`#allocation_new`).
 
 ## Session 2026-12-10 (3): Phase 2 built-ins and helpers
 

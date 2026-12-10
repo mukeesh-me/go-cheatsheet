@@ -1,0 +1,31 @@
+# Fetches every external link of the site (pkg.go.dev, go.dev) and checks each #fragment.
+# It needs the network, so it runs on a schedule and on demand, not on each pull request.
+name: Links
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/go.mod
+          cache: false
+
+      - name: Build the tools
+        run: go -C tools build -o bin/ ./cmd/checklinks
+
+      - name: Check external links
+        run: tools/bin/checklinks -quiet
