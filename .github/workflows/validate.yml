@@ -25,7 +25,7 @@ jobs:
       # phase (SPEC.md section 14). Remove a check from this list when its phase ends;
       # from then on a gap fails the build.
       #   Phase 1 ends: checksyntaxmap checksymbols   Phase 2 ends: checkbuiltins checkhelpers
-      GAPS_ALLOWED: checksyntaxmap checksymbols checkbuiltins checkhelpers
+      GAPS_ALLOWED: checkbuiltins checkhelpers
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -434,7 +434,7 @@ test('desktop: "On this page" lists every entry heading', async () => {
       `[...document.querySelectorAll('.VPDocAsideOutline .outline-link')].map(a => a.getAttribute('href'))`,
     )
     const headings = await tab.eval<string[]>(`[...document.querySelectorAll('.vp-doc h2[id]')].map(h => '#' + h.id)`)
-    assert.ok(headings.length > 5, `${page} has entries`)
+    assert.ok(headings.length > 0, `${page} has entries`)
     assert.deepEqual(outline, headings, `${page}: outline matches the h2 entries`)
     assert.ok(await tab.eval(visible('.VPDocAsideOutline')), `${page}: outline is visible`)
   }

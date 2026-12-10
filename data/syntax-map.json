@@ -58,5 +58,443 @@
   },
   "CommCase": {
     "anchor": "syntax/goroutines-and-channels#select"
+  },
+  "ArrayType": {
+    "anchor": "syntax/arrays#array-types"
+  },
+  "ArrayLength": {
+    "anchor": "syntax/arrays#array-types"
+  },
+  "ElementType": {
+    "anchor": "syntax/arrays#array-types"
+  },
+  "Index": {
+    "anchor": "syntax/arrays#index"
+  },
+  "MapType": {
+    "anchor": "syntax/maps#map-types"
+  },
+  "KeyType": {
+    "anchor": "syntax/maps#key-types"
+  },
+  "StructType": {
+    "anchor": "syntax/structs#struct-types"
+  },
+  "FieldDecl": {
+    "anchor": "syntax/structs#struct-types"
+  },
+  "EmbeddedField": {
+    "anchor": "syntax/structs#embedded-fields"
+  },
+  "Tag": {
+    "anchor": "syntax/structs#field-tags"
+  },
+  "Selector": {
+    "anchor": "syntax/structs#selectors"
+  },
+  "PointerType": {
+    "anchor": "syntax/pointers#pointer-types"
+  },
+  "BaseType": {
+    "anchor": "syntax/pointers#pointer-types"
+  },
+  "IfStmt": {
+    "anchor": "syntax/conditionals#if"
+  },
+  "SwitchStmt": {
+    "anchor": "syntax/conditionals#expression-switch"
+  },
+  "ExprSwitchStmt": {
+    "anchor": "syntax/conditionals#expression-switch"
+  },
+  "ExprCaseClause": {
+    "anchor": "syntax/conditionals#expression-switch"
+  },
+  "ExprSwitchCase": {
+    "anchor": "syntax/conditionals#case-list"
+  },
+  "FallthroughStmt": {
+    "anchor": "syntax/conditionals#fallthrough"
+  },
+  "ForStmt": {
+    "anchor": "syntax/loops#for-clause"
+  },
+  "Condition": {
+    "anchor": "syntax/loops#for-condition"
+  },
+  "ForClause": {
+    "anchor": "syntax/loops#for-clause"
+  },
+  "InitStmt": {
+    "anchor": "syntax/loops#for-clause"
+  },
+  "PostStmt": {
+    "anchor": "syntax/loops#for-clause"
+  },
+  "RangeClause": {
+    "anchor": "syntax/loops#range"
+  },
+  "BreakStmt": {
+    "anchor": "syntax/loops#break"
+  },
+  "ContinueStmt": {
+    "anchor": "syntax/loops#continue"
+  },
+  "GotoStmt": {
+    "anchor": "syntax/loops#goto"
+  },
+  "LabeledStmt": {
+    "anchor": "syntax/loops#labels"
+  },
+  "Label": {
+    "anchor": "syntax/loops#labels"
+  },
+  "DeferStmt": {
+    "anchor": "syntax/defer-panic-recover#defer"
+  },
+  "FunctionDecl": {
+    "anchor": "syntax/functions#function-declaration"
+  },
+  "FunctionName": {
+    "anchor": "syntax/functions#function-declaration"
+  },
+  "FunctionBody": {
+    "anchor": "syntax/functions#function-declaration"
+  },
+  "Signature": {
+    "anchor": "syntax/functions#function-declaration"
+  },
+  "FunctionType": {
+    "anchor": "syntax/functions#function-types"
+  },
+  "Result": {
+    "anchor": "syntax/functions#multiple-results"
+  },
+  "Parameters": {
+    "anchor": "syntax/functions#parameters"
+  },
+  "ParameterList": {
+    "anchor": "syntax/functions#parameters"
+  },
+  "ParameterDecl": {
+    "anchor": "syntax/functions#parameters"
+  },
+  "ReturnStmt": {
+    "anchor": "syntax/functions#return"
+  },
+  "Arguments": {
+    "anchor": "syntax/functions#calls"
+  },
+  "FunctionLit": {
+    "anchor": "syntax/functions#function-literals"
+  },
+  "MethodDecl": {
+    "anchor": "syntax/methods#method-declaration"
+  },
+  "Receiver": {
+    "anchor": "syntax/methods#method-declaration"
+  },
+  "MethodExpr": {
+    "anchor": "syntax/methods#method-expressions"
+  },
+  "ReceiverType": {
+    "anchor": "syntax/methods#method-expressions"
+  },
+  "TypeParameters": {
+    "anchor": "syntax/generics#generic-functions"
+  },
+  "TypeParamList": {
+    "anchor": "syntax/generics#generic-functions"
+  },
+  "TypeParamDecl": {
+    "anchor": "syntax/generics#generic-functions"
+  },
+  "TypeConstraint": {
+    "anchor": "syntax/generics#constraints"
+  },
+  "TypeElem": {
+    "anchor": "syntax/generics#type-sets"
+  },
+  "TypeTerm": {
+    "anchor": "syntax/generics#type-sets"
+  },
+  "UnderlyingType": {
+    "anchor": "syntax/generics#underlying-type-terms"
+  },
+  "TypeArgs": {
+    "anchor": "syntax/generics#instantiation"
+  },
+  "TypeList": {
+    "anchor": "syntax/generics#instantiation"
+  },
+  "decimal_digit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "binary_digit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "octal_digit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "hex_digit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "int_lit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "decimal_lit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "binary_lit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "octal_lit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "hex_lit": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "decimal_digits": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "binary_digits": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "octal_digits": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "hex_digits": {
+    "anchor": "syntax/literals#integer-literals"
+  },
+  "float_lit": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "decimal_float_lit": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "decimal_exponent": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "hex_float_lit": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "hex_mantissa": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "hex_exponent": {
+    "anchor": "syntax/literals#floating-point-literals"
+  },
+  "imaginary_lit": {
+    "anchor": "syntax/literals#imaginary-literals"
+  },
+  "rune_lit": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "unicode_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "byte_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "octal_byte_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "hex_byte_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "little_u_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "big_u_value": {
+    "anchor": "syntax/literals#rune-literals"
+  },
+  "escaped_char": {
+    "anchor": "syntax/literals#escape-sequences"
+  },
+  "string_lit": {
+    "anchor": "syntax/literals#interpreted-string-literals"
+  },
+  "interpreted_string_lit": {
+    "anchor": "syntax/literals#interpreted-string-literals"
+  },
+  "raw_string_lit": {
+    "anchor": "syntax/literals#raw-string-literals"
+  },
+  "Literal": {
+    "anchor": "syntax/literals#basic-literals"
+  },
+  "BasicLit": {
+    "anchor": "syntax/literals#basic-literals"
+  },
+  "CompositeLit": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "LiteralType": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "LiteralValue": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "ElementList": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "KeyedElement": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "Key": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "Element": {
+    "anchor": "syntax/literals#composite-literals"
+  },
+  "FieldName": {
+    "anchor": "syntax/literals#struct-literals"
+  },
+  "ConstDecl": {
+    "anchor": "syntax/constants#const-declaration"
+  },
+  "ConstSpec": {
+    "anchor": "syntax/constants#const-declaration"
+  },
+  "newline": {
+    "anchor": "syntax/program-structure#source-files"
+  },
+  "unicode_char": {
+    "anchor": "syntax/program-structure#source-files"
+  },
+  "SourceFile": {
+    "anchor": "syntax/program-structure#source-files"
+  },
+  "PackageClause": {
+    "anchor": "syntax/program-structure#package-clause"
+  },
+  "PackageName": {
+    "anchor": "syntax/program-structure#package-clause"
+  },
+  "Statement": {
+    "anchor": "syntax/program-structure#statements"
+  },
+  "SimpleStmt": {
+    "anchor": "syntax/program-structure#statements"
+  },
+  "EmptyStmt": {
+    "anchor": "syntax/program-structure#statements"
+  },
+  "ExpressionStmt": {
+    "anchor": "syntax/program-structure#statements"
+  },
+  "unicode_letter": {
+    "anchor": "syntax/names-and-keywords#identifiers"
+  },
+  "unicode_digit": {
+    "anchor": "syntax/names-and-keywords#identifiers"
+  },
+  "letter": {
+    "anchor": "syntax/names-and-keywords#identifiers"
+  },
+  "identifier": {
+    "anchor": "syntax/names-and-keywords#identifiers"
+  },
+  "Block": {
+    "anchor": "syntax/names-and-keywords#blocks-and-scope"
+  },
+  "StatementList": {
+    "anchor": "syntax/names-and-keywords#blocks-and-scope"
+  },
+  "ImportDecl": {
+    "anchor": "syntax/packages-and-imports#import-declaration"
+  },
+  "ImportSpec": {
+    "anchor": "syntax/packages-and-imports#import-declaration"
+  },
+  "ImportPath": {
+    "anchor": "syntax/packages-and-imports#import-paths"
+  },
+  "QualifiedIdent": {
+    "anchor": "syntax/packages-and-imports#qualified-identifiers"
+  },
+  "Declaration": {
+    "anchor": "syntax/variables#declarations"
+  },
+  "TopLevelDecl": {
+    "anchor": "syntax/variables#declarations"
+  },
+  "VarDecl": {
+    "anchor": "syntax/variables#var"
+  },
+  "VarSpec": {
+    "anchor": "syntax/variables#var"
+  },
+  "ShortVarDecl": {
+    "anchor": "syntax/variables#short-variable-declaration"
+  },
+  "IdentifierList": {
+    "anchor": "syntax/variables#var"
+  },
+  "ExpressionList": {
+    "anchor": "syntax/variables#assignment"
+  },
+  "Assignment": {
+    "anchor": "syntax/variables#assignment"
+  },
+  "Type": {
+    "anchor": "syntax/types-and-conversions#types"
+  },
+  "TypeName": {
+    "anchor": "syntax/types-and-conversions#types"
+  },
+  "TypeLit": {
+    "anchor": "syntax/types-and-conversions#types"
+  },
+  "TypeDecl": {
+    "anchor": "syntax/types-and-conversions#type-definitions"
+  },
+  "TypeSpec": {
+    "anchor": "syntax/types-and-conversions#type-definitions"
+  },
+  "AliasDecl": {
+    "anchor": "syntax/types-and-conversions#type-aliases"
+  },
+  "TypeDef": {
+    "anchor": "syntax/types-and-conversions#type-definitions"
+  },
+  "Conversion": {
+    "anchor": "syntax/types-and-conversions#conversion"
+  },
+  "Expression": {
+    "anchor": "syntax/operators#precedence"
+  },
+  "UnaryExpr": {
+    "anchor": "syntax/operators#unary"
+  },
+  "binary_op": {
+    "anchor": "syntax/operators#precedence"
+  },
+  "rel_op": {
+    "anchor": "syntax/operators#comparison"
+  },
+  "add_op": {
+    "anchor": "syntax/operators#arithmetic"
+  },
+  "mul_op": {
+    "anchor": "syntax/operators#arithmetic"
+  },
+  "unary_op": {
+    "anchor": "syntax/operators#unary"
+  },
+  "assign_op": {
+    "anchor": "syntax/operators#assignment-operators"
+  },
+  "IncDecStmt": {
+    "anchor": "syntax/operators#inc-dec"
+  },
+  "Operand": {
+    "anchor": "syntax/operators#operands"
+  },
+  "OperandName": {
+    "anchor": "syntax/operators#operands"
+  },
+  "PrimaryExpr": {
+    "anchor": "syntax/operators#operands"
   }
 }

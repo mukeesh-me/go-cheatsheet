@@ -4,13 +4,94 @@ The work log required by SPEC.md section 15. Newest session first.
 
 ## Current phase
 
-**Phase 0: Foundation.** Built and checked locally. Not deployed yet: the repository is not on GitHub.
+**Phase 1: Syntax.** Complete locally. Stopped for owner review (SPEC.md section 15, rule 4). Phase 2 is not started.
 
 | Exit criterion (SPEC.md section 14) | State |
 |---|---|
-| 1. The site is live | Open: needs a GitHub repository and Pages set to "GitHub Actions" |
-| 2. All checks pass for the three pages, including `-race` | Done locally (see the check results below) |
-| 3. The owner uses the three pages for one week and confirms the entry format | Open: owner action |
+| All pages in section 7.1 and the symbol index | Done: 25 syntax pages, `docs/symbols.md` with 73 of 73 tokens linked |
+| `checksyntaxmap` shows 100% | Done: 166/166 |
+| `checksymbols` shows 100% | Done: 73/73 |
+| The search test in section 9 passes | Done: 20/20 queries, none skipped |
+
+Phase 0 items that are still open: the site is not live (needs a GitHub repository and Pages set to "GitHub Actions"), and the one-week owner trial of the entry format did not happen. The owner approved the start of Phase 1 on 2026-12-10 with these items open.
+
+## Session 2026-12-10 (2): Phase 1 syntax
+
+### Pages written
+
+22 new pages in `docs/syntax/`, 251 entries:
+
+| Page | Entries | Page | Entries |
+|---|---|---|---|
+| program-structure | 10 | conditionals | 9 |
+| names-and-keywords | 8 | loops | 16 |
+| literals | 15 | defer-panic-recover | 8 |
+| constants | 9 | functions | 15 |
+| variables | 10 | methods | 10 |
+| types-and-conversions | 15 | generics | 16 |
+| operators | 17 | errors | 13 |
+| strings-bytes-runes | 11 | synchronization (`race: true`) | 13 |
+| arrays | 8 | packages-and-imports | 9 |
+| maps | 13 | reflection-and-unsafe | 4 |
+| structs | 12 | | |
+| pointers | 10 | | |
+
+Regenerated: `docs/symbols.md` (73 rows, 73 linked), `docs/coverage.md`, `docs/stdlib.md` (181 packages, unchanged).
+
+### Check results
+
+| Check | Result |
+|---|---|
+| `checksnippets` | 366/366 snippets (100%), 0 errors |
+| `checkentries` | 296/296 entries (100%), 0 errors, 0 `<!-- VERIFY -->` marks. 10 notes: external links whose anchors are not checked offline |
+| `checksyntaxmap` | 166/166 productions (100%), 0 errors |
+| `checksymbols` | 73/73 tokens (100%), 0 errors |
+| `checkbuiltins` | 0/53 (Phase 2), 0 errors |
+| `checkhelpers` | 0/231 (Phase 2), 0 errors |
+| `npm test` | 11/11 pass |
+| `npm run test:search` | 20/20 pass, 0 skipped |
+| `npm run test:ui` | 14/14 pass |
+
+Review: the lead read every **Watch out** line of the new pages against the specification. Three fixes: "No conversion causes a panic" became "A numeric conversion never causes a panic" (slice to array conversion can panic); the alias example `type S = string` became `type B = strings.Builder`; the decomposed `"é"` example is now written as `"é"`.
+
+### Decisions
+
+1. **Parallel writing, central data files.** Eight workers wrote the pages. Each worker owned a fixed list of productions and tokens and wrote a mapping fragment; the lead merged the fragments into `syntax-map.json` and `symbols.json`.
+2. **CI:** `checksyntaxmap` and `checksymbols` are removed from `GAPS_ALLOWED` in `validate.yml`. A missing production or token now fails the build.
+3. **Generics: no "core-type rules" entry.** Go 1.25 removed core types from the specification. `generics#type-parameter-operations` describes the operations allowed on type parameters with the Go 1.27 type set rules (proposed SPEC.md change 1 in the first session).
+4. **Extra entries beyond SPEC.md section 7.1:** `literals#basic-literals`, `literals#escape-sequences`, `structs#promoted-field-keys` (1.27), `pointers#new-expression` (1.26), `generics#function-type-inference` (1.27), `generics#self-referential` (1.26), `generics#zero-value`, `errors#errors-astype` (1.26), `errors#wrap-many` (1.20), `variables#declarations`, `operators#receive`.
+5. **Shared productions:** `FunctionLit` maps to `functions#function-literals` (Literals also has `literals#function-literals`). `Index` maps to `arrays#index` (Slices also has `slices#index`). `Declaration` and `TopLevelDecl` map to `variables#declarations`. The grouping productions `Statement`, `SimpleStmt`, `EmptyStmt`, and `ExpressionStmt` map to `program-structure#statements`.
+6. **Version statements in table rows.** When most of an entry is older than Go 1.18 but one form is newer, the form's table row says "(Go 1.2x+)" and the entry has no Since badge, because an entry has at most one badge.
+7. **`text` blocks for multi-package examples.** `packages-and-imports#import-cycles` and `#internal-packages` need more than one package, so their snippet is a `text` block with a directory layout.
+8. **Links the checker does not accept.** `checkentries` refuses `pkg.go.dev/cmd/...`, so `#internal-packages` links to the Go 1.4 release notes, and the `gofmt` entry links to `pkg.go.dev/go/format`.
+9. **UI test:** the outline test required more than 5 entries on each page. Reflection and unsafe has 4 entries by design (SPEC.md section 7.1), so the test now requires at least one.
+
+### Version facts verified
+
+Sources: the "Language versions" appendix and the inline `[Go 1.xx]` marks of `data/go-spec-1.27.html`, `$GOROOT/api/go1.N.txt`, and the table of the first session.
+
+| Fact | Version | Source |
+|---|---|---|
+| Struct literal keys can name promoted fields | 1.27 | spec appendix, Composite literals |
+| Generic methods; interface methods cannot have type parameters | 1.27 | spec appendix, Method declarations |
+| Function type inference in composite literals, conversions, channel sends | 1.27 | spec appendix |
+| `errors.AsType` | 1.26 | `api/go1.26.txt` |
+| `new(expr)`, self-referential generic types | 1.26 | first-session table (release notes); the spec appendix has no 1.26 section |
+| `sync.WaitGroup.Go` | 1.25 | `api/go1.25.txt` |
+| Generic type aliases | 1.24 | spec appendix |
+| Range over iterator functions; `slices.Sorted`, `maps.Keys` iterators; atomic `And`/`Or` | 1.23 | spec appendix, `api/go1.23.txt` |
+| Per-iteration loop variables (go.mod), range over integers, `reflect.TypeFor` | 1.22 | spec appendix, `api/go1.22.txt` |
+| `clear`, `min`, `max`; `sync.OnceFunc` family; `context.AfterFunc`, `WithoutCancel`, `WithDeadlineCause`; `cmp.Ordered`; `panic(nil)` is a run-time panic | 1.21 | spec appendix, `api/go1.21.txt`, `doc/godebug.md` |
+| Slice to array conversion; `errors.Join`; many `%w`; interfaces satisfy `comparable`; `context.WithCancelCause` | 1.20 | spec appendix, `api/go1.20.txt` |
+| `sync/atomic` types | 1.19 | `api/go1.19.txt` |
+
+### Observations for the owner
+
+1. **Language version gating.** With `go 1.26` in `go.mod`, the Go 1.27.5 compiler rejects generic methods but accepts the 1.27 inference forms. The pages state versions from the specification, not from compiler behavior.
+2. **Raw strings in `go body` snippets.** `checksnippets` and "Copy as program" both indent every body line with a tab, also inside a raw string that spans lines. The two agree, so the checked output is the output of the copied program. The multi-line string snippet prints only output that the indent does not change.
+3. **Package name in `%T`.** A `go body` snippet runs in package `snippet` and a `go` file in package `main`, so `%T` of a named type differs between the check and "Copy as program". No snippet prints `%T` of a named type in a body snippet.
+
+## Session 2026-12-10: Phase 0 foundation
 
 ## Session 2026-12-10: Phase 0 foundation
 

@@ -3,145 +3,145 @@
     "token": "+",
     "name": "Addition, unary plus",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#arithmetic"
   },
   {
     "token": "-",
     "name": "Subtraction, negation",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#arithmetic"
   },
   {
     "token": "*",
     "name": "Multiplication, pointer type, dereference",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#arithmetic"
   },
   {
     "token": "/",
     "name": "Division",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#arithmetic"
   },
   {
     "token": "%",
     "name": "Remainder (modulo)",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#arithmetic"
   },
   {
     "token": "&",
     "name": "Bitwise AND, address operator",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#bitwise"
   },
   {
     "token": "|",
     "name": "Bitwise OR, union of type terms",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#bitwise"
   },
   {
     "token": "^",
     "name": "Bitwise XOR, bitwise complement",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#bitwise"
   },
   {
     "token": "<<",
     "name": "Left shift",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#shifts"
   },
   {
     "token": ">>",
     "name": "Right shift",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#shifts"
   },
   {
     "token": "&^",
     "name": "Bit clear (AND NOT)",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#bit-clear"
   },
   {
     "token": "+=",
     "name": "Add and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "-=",
     "name": "Subtract and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "*=",
     "name": "Multiply and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "/=",
     "name": "Divide and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "%=",
     "name": "Remainder and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "&=",
     "name": "Bitwise AND and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "|=",
     "name": "Bitwise OR and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "^=",
     "name": "Bitwise XOR and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "<<=",
     "name": "Left shift and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": ">>=",
     "name": "Right shift and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "&^=",
     "name": "Bit clear and assign",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#assignment-operators"
   },
   {
     "token": "&&",
     "name": "Logical AND (conditional AND)",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#logical"
   },
   {
     "token": "||",
     "name": "Logical OR (conditional OR)",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#logical"
   },
   {
     "token": "<-",
@@ -153,127 +153,127 @@
     "token": "++",
     "name": "Increment statement",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#inc-dec"
   },
   {
     "token": "--",
     "name": "Decrement statement",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#inc-dec"
   },
   {
     "token": "==",
     "name": "Equal",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": "<",
     "name": "Less than",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": ">",
     "name": "Greater than",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": "=",
     "name": "Assignment",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/variables#assignment"
   },
   {
     "token": "!",
     "name": "Logical NOT",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#logical"
   },
   {
     "token": "!=",
     "name": "Not equal",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": "<=",
     "name": "Less than or equal",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": ">=",
     "name": "Greater than or equal",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/operators#comparison"
   },
   {
     "token": ":=",
     "name": "Short variable declaration",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/variables#short-variable-declaration"
   },
   {
     "token": "...",
     "name": "Ellipsis: variadic parameter, spread argument, array length",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/functions#variadic"
   },
   {
     "token": "(",
     "name": "Left parenthesis",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/operators#operands"
   },
   {
     "token": "[",
     "name": "Left bracket: index, slice, type parameters",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/arrays#index"
   },
   {
     "token": "{",
     "name": "Left brace: block, composite literal",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/literals#composite-literals"
   },
   {
     "token": ",",
     "name": "Comma",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/variables#assignment"
   },
   {
     "token": ".",
     "name": "Period: selector, qualified identifier",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/structs#selectors"
   },
   {
     "token": ")",
     "name": "Right parenthesis",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/operators#operands"
   },
   {
     "token": "]",
     "name": "Right bracket",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/arrays#index"
   },
   {
     "token": "}",
     "name": "Right brace",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/literals#composite-literals"
   },
   {
     "token": ";",
     "name": "Semicolon (inserted automatically)",
     "kind": "punctuation",
-    "anchor": ""
+    "anchor": "syntax/program-structure#semicolons"
   },
   {
     "token": ":",
@@ -285,13 +285,13 @@
     "token": "break",
     "name": "Break statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/loops#break"
   },
   {
     "token": "case",
     "name": "Case clause (switch, select)",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#expression-switch"
   },
   {
     "token": "chan",
@@ -303,49 +303,49 @@
     "token": "const",
     "name": "Constant declaration",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/constants#const-declaration"
   },
   {
     "token": "continue",
     "name": "Continue statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/loops#continue"
   },
   {
     "token": "default",
     "name": "Default clause (switch, select)",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#default"
   },
   {
     "token": "defer",
     "name": "Defer statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/defer-panic-recover#defer"
   },
   {
     "token": "else",
     "name": "Else branch of if",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#else"
   },
   {
     "token": "fallthrough",
     "name": "Fallthrough statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#fallthrough"
   },
   {
     "token": "for",
     "name": "For loop",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/loops#for-clause"
   },
   {
     "token": "func",
     "name": "Function declaration, function literal, function type",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/functions#function-declaration"
   },
   {
     "token": "go",
@@ -357,19 +357,19 @@
     "token": "goto",
     "name": "Goto statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/loops#goto"
   },
   {
     "token": "if",
     "name": "If statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#if"
   },
   {
     "token": "import",
     "name": "Import declaration",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/packages-and-imports#import-declaration"
   },
   {
     "token": "interface",
@@ -381,25 +381,25 @@
     "token": "map",
     "name": "Map type",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/maps#map-types"
   },
   {
     "token": "package",
     "name": "Package clause",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/program-structure#package-clause"
   },
   {
     "token": "range",
     "name": "Range clause (for range)",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/loops#range"
   },
   {
     "token": "return",
     "name": "Return statement",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/functions#return"
   },
   {
     "token": "select",
@@ -411,30 +411,30 @@
     "token": "struct",
     "name": "Struct type",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/structs#struct-types"
   },
   {
     "token": "switch",
     "name": "Switch statement (expression switch, type switch)",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/conditionals#expression-switch"
   },
   {
     "token": "type",
     "name": "Type declaration, type switch",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/types-and-conversions#type-definitions"
   },
   {
     "token": "var",
     "name": "Variable declaration",
     "kind": "keyword",
-    "anchor": ""
+    "anchor": "syntax/variables#var"
   },
   {
     "token": "~",
     "name": "Tilde, underlying type term",
     "kind": "operator",
-    "anchor": ""
+    "anchor": "syntax/generics#underlying-type-terms"
   }
 ]
