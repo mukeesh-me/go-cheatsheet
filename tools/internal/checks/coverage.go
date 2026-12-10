@@ -216,8 +216,9 @@ func Builtins(root string) (*site.Result, error) {
 		if !anchorCheck(s, r, name, anchor) {
 			continue
 		}
+		// A name of package unsafe counts in either form: `Sizeof` or `unsafe.Sizeof`.
 		short := strings.TrimPrefix(name, "unsafe.")
-		if !sectionMentions(s.Section(anchor), short) {
+		if sec := s.Section(anchor); !sectionMentions(sec, short) && !sectionMentions(sec, name) {
 			r.Errorf("%s: the entry %s does not name it in code (`%s`)", name, anchor, short)
 			continue
 		}

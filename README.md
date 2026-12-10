@@ -56,6 +56,7 @@ Generate the pages that the tools own (do not edit these by hand):
 ```sh
 tools/bin/genstdlib      # docs/stdlib.md from go list std
 tools/bin/gensymbols     # docs/symbols.md from data/symbols.json
+tools/bin/genbuiltins    # docs/builtins/a-to-z.md from data/builtins.json
 tools/bin/gencoverage    # docs/coverage.md (runs all checks; -snippets=false skips the slowest)
 ```
 
@@ -108,7 +109,7 @@ The tools use the Go standard library only, so the files in `data/` are JSON, no
 | `go-spec-1.27.html` | The vendored specification | `checksyntaxmap`, `checkentries` (spec anchors) |
 | `syntax-map.json` | EBNF production → entry anchor, or `{"internal": "reason"}` | `checksyntaxmap` |
 | `symbols.json` | Token, name in words, kind, entry anchor | `checksymbols`, `gensymbols` |
-| `builtins.json` | Predeclared name (and `unsafe.Name`) → entry anchor | `checkbuiltins` |
+| `builtins.json` | Predeclared name (and `unsafe.Name`) → entry anchor | `checkbuiltins`, `genbuiltins` |
 | `stdlib-categories.json` | Category → first elements of import paths | `genstdlib` |
 
 An anchor has the form `syntax/slices#slice-expressions`: the page path without `.md`, and the explicit id of the `##` heading.

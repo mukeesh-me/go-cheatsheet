@@ -4,16 +4,95 @@ The work log required by SPEC.md section 15. Newest session first.
 
 ## Current phase
 
-**Phase 1: Syntax.** Complete locally. Stopped for owner review (SPEC.md section 15, rule 4). Phase 2 is not started.
+**Phase 2: Built-ins and Helpers.** Complete locally. Stopped for owner review (SPEC.md section 15, rule 4). Phase 3 is not started.
 
 | Exit criterion (SPEC.md section 14) | State |
 |---|---|
-| All pages in section 7.1 and the symbol index | Done: 25 syntax pages, `docs/symbols.md` with 73 of 73 tokens linked |
-| `checksyntaxmap` shows 100% | Done: 166/166 |
-| `checksymbols` shows 100% | Done: 73/73 |
-| The search test in section 9 passes | Done: 20/20 queries, none skipped |
+| All pages in sections 7.2 and 7.3 | Done: 6 built-in pages (A to Z generated), 6 helper pages |
+| `checkbuiltins` shows 100% | Done: 53/53 |
+| `checkhelpers` shows 100% | Done: 231/231 (200 functions, types, and methods; 22 fmt verbs; counted by the tool) |
 
-Phase 0 items that are still open: the site is not live (needs a GitHub repository and Pages set to "GitHub Actions"), and the one-week owner trial of the entry format did not happen. The owner approved the start of Phase 1 on 2026-12-10 with these items open.
+Phase 0 items that are still open: the site is not live (needs a GitHub repository and Pages set to "GitHub Actions"), and the one-week owner trial of the entry format did not happen.
+
+## Session 2026-12-10 (3): Phase 2 built-ins and helpers
+
+### Pages written
+
+11 new entry pages and 1 generated page, 122 entries:
+
+| Page | Entries | Page | Entries |
+|---|---|---|---|
+| builtins/functions | 14 | helpers/fmt | 22 |
+| builtins/types | 11 | helpers/strings | 15 |
+| builtins/constants | 3 | helpers/strconv | 14 |
+| builtins/unsafe | 9 | helpers/slices | 12 |
+| builtins/zero-values | 4 | helpers/maps | 8 |
+| builtins/a-to-z (generated, `entries: false`) | 53 names | helpers/errors-and-cmp | 10 |
+
+Regenerated: `docs/builtins/a-to-z.md` (53 names, 53 linked), `docs/symbols.md` (unchanged), `docs/stdlib.md` (181 packages, unchanged), `docs/coverage.md`.
+
+### Check results
+
+| Check | Result |
+|---|---|
+| `checksnippets` | 491/491 snippets (100%), 0 errors (125 new) |
+| `checkentries` | 418/418 entries (100%), 0 errors, 0 `<!-- VERIFY -->` marks. 10 notes: external links whose anchors are not checked offline (unchanged) |
+| `checksyntaxmap` | 166/166 (100%), 0 errors |
+| `checksymbols` | 73/73 (100%), 0 errors |
+| `checkbuiltins` | 53/53 (100%), 0 errors |
+| `checkhelpers` | 231/231 (100%), 0 errors |
+| `npm test` | 11/11 pass |
+| `npm run test:search` | 20/20 pass, 0 skipped |
+| `npm run test:ui` | 14/14 pass (the outline test now covers the 12 new pages) |
+
+Review: the lead read every **Watch out** line of the new pages against the specification and the Go 1.27 package documentation. Fixes:
+
+1. `builtins/types#overview`: the sizes of `bool` and `string` are now labeled "Implementation detail". The snippet prints only sizes that the spec guarantees, so its checked output does not depend on a 64-bit platform. The entry links to "Size and alignment guarantees".
+2. `builtins/unsafe#pointer`: the one line said "four valid conversion patterns". The package documentation lists six; the table shows four, and the Watch out names the other two (`reflect`).
+3. `helpers/strconv#quote`, `#quote-rune`, `#predicates`: a writer's tool turned `\u` escapes into literal characters, so two examples printed string lengths instead of the quoted text, and U+3000 was an invisible literal. The snippets now write `"\u3000"` and show the real output of `QuoteToASCII` and `QuoteRuneToASCII`.
+4. `builtins/functions#make`: "`n` larger than `c` does not compile" holds only when both are constants.
+5. `builtins/functions#recover`: added the `panicnil` GODEBUG setting with a link to go.dev/doc/godebug (SPEC.md section 11, rule 5).
+6. `helpers/fmt#integer`: "`%c` and `%q` take a code point, not text" was misleading (`%q` also takes strings). It now says "With an integer, ...".
+
+Two statements in `builtins/functions` were confirmed by running code: `delete` with an interface key of a non-comparable dynamic type panics, and an unrecovered panic exits with status 2.
+
+### Decisions
+
+1. **CI:** `checkbuiltins` and `checkhelpers` are removed from `GAPS_ALLOWED` in `validate.yml`. The list is now empty: a gap in any coverage check fails the build.
+2. **`checkbuiltins` accepts `unsafe.Name` in code.** Before, an entry had to show the bare name (`String`), because the word match did not allow a dot before the name. `unsafe.String(ptr, n)` now also counts.
+3. **New tool `genbuiltins`** generates `docs/builtins/a-to-z.md` from `go/types` and `data/builtins.json`, like `gensymbols`. One `##` heading per first letter, then "Package unsafe". It runs in CI after `gensymbols`. README updated.
+4. **Grouped entries.** Built-ins: `complex`, `real`, `imag` share `#complex`; `min` and `max` share `#min-max`; `print` and `println` share `#print`; the sized integer types share `types#integers`. Helpers: functions are grouped by task (for example `strings#cut` has `Cut`, `CutLast`, `CutPrefix`, `CutSuffix`), and each name is in inline code in a table row, which `checkhelpers` requires.
+5. **Version marks in mixed entries** follow decision 6 of the Phase 1 session. Example: `strings#cut` has a 1.18 badge, and its `CutPrefix`/`CutSuffix` rows say "(Go 1.20+)" and the `CutLast` row "(Go 1.27+)".
+6. **Wrong-argument fmt output** (`%!d(string=x)` and others) is shown through `f := fmt.Sprintf`, so `go vet` does not stop the snippet. A body snippet that calls `fmt.Sprintf` directly with a wrong verb fails vet.
+7. **Zero values page** has four entries: the full table, nil versus empty, useful zero values, and the zero value of a type parameter. The spec has no `zero` identifier in Go 1.27.
+
+### Version facts verified
+
+Sources: `$GOROOT/api/go1.N.txt` and the "Language versions" appendix of `data/go-spec-1.27.html`.
+
+| Fact | Version | Source |
+|---|---|---|
+| `strings.CutLast` | 1.27 | `api/go1.27.txt` |
+| `errors.AsType` | 1.26 | `api/go1.26.txt` |
+| `strings.Lines`, `SplitSeq`, `SplitAfterSeq`, `FieldsSeq`, `FieldsFuncSeq` | 1.24 | `api/go1.24.txt` |
+| `slices.All`, `AppendSeq`, `Backward`, `Chunk`, `Collect`, `Repeat`, `Sorted`, `SortedFunc`, `SortedStableFunc`, `Values`; `maps.All`, `Collect`, `Insert`, `Keys`, `Values` | 1.23 | `api/go1.23.txt` |
+| `slices.Concat`, `cmp.Or` | 1.22 | `api/go1.22.txt` |
+| Package `slices` (other functions), `maps.Clone`, `Copy`, `DeleteFunc`, `Equal`, `EqualFunc`; `cmp.Compare`, `Less`, `Ordered`; `errors.ErrUnsupported`; `strings.ContainsFunc`; `clear`, `min`, `max`; `panic(nil)` gives `*runtime.PanicNilError` | 1.21 | `api/go1.21.txt`, spec appendix, `doc/godebug.md` |
+| `errors.Join`; `fmt.FormatString`; `strings.CutPrefix`, `CutSuffix`; `unsafe.SliceData`, `String`, `StringData`; interfaces satisfy `comparable` | 1.20 | `api/go1.20.txt`, spec appendix |
+| `fmt.Append`, `Appendf`, `Appendln` | 1.19 | `api/go1.19.txt` |
+| `any`, `comparable`; `strings.Clone`, `Cut` | 1.18 | spec appendix, `api/go1.18.txt` |
+| `unsafe.Add`, `unsafe.Slice` (no badge) | 1.17 | spec appendix |
+| Many `%w` in one `fmt.Errorf` | 1.20 | https://go.dev/doc/go1.20 (the api files do not record it) |
+
+### Failed checks
+
+None.
+
+### Known gaps
+
+- Same as the Phase 1 session: the site is not live, there is no Go 1.28 CI job, and links to `go.dev/doc/...` and similar pages are accepted with a note.
+- Snippets that print sizes or alignments use only layouts with the same result on 32-bit and 64-bit platforms. CI runs on one platform only, so a platform-dependent output would not be caught.
+- The proposed SPEC.md changes of the first session are still open. A new one: section 10, record `genbuiltins` next to `gensymbols`.
 
 ## Session 2026-12-10 (2): Phase 1 syntax
 
@@ -90,8 +169,6 @@ Sources: the "Language versions" appendix and the inline `[Go 1.xx]` marks of `d
 1. **Language version gating.** With `go 1.26` in `go.mod`, the Go 1.27.5 compiler rejects generic methods but accepts the 1.27 inference forms. The pages state versions from the specification, not from compiler behavior.
 2. **Raw strings in `go body` snippets.** `checksnippets` and "Copy as program" both indent every body line with a tab, also inside a raw string that spans lines. The two agree, so the checked output is the output of the copied program. The multi-line string snippet prints only output that the indent does not change.
 3. **Package name in `%T`.** A `go body` snippet runs in package `snippet` and a `go` file in package `main`, so `%T` of a named type differs between the check and "Copy as program". No snippet prints `%T` of a named type in a body snippet.
-
-## Session 2026-12-10: Phase 0 foundation
 
 ## Session 2026-12-10: Phase 0 foundation
 
