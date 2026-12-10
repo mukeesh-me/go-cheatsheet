@@ -1,0 +1,15 @@
+// Markdownlint settings for VitePress pages.
+{
+  "default": true,
+  // Pages have a frontmatter title and one "#" heading.
+  "MD025": { "front_matter_title": "" },
+  // Vue components used in pages.
+  "MD033": { "allowed_elements": ["DocLink", "SinceBadge", "PageGrid", "StdlibFilter", "Badge", "div", "kbd"] },
+  // Compact tables (|---|---|) and long table rows are intentional.
+  "MD013": false,
+  // gofmt indents Go code with tabs.
+  "MD010": { "code_blocks": false },
+  "MD060": false,
+  // Generated pages and tables use bare symbols such as `|`.
+  "MD056": false
+}

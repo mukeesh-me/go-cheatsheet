@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "name": "Text and strings", "elements": ["bytes", "fmt", "regexp", "strconv", "strings", "text", "unicode"] },
+    { "name": "Collections and algorithms", "elements": ["cmp", "container", "index", "iter", "maps", "slices", "sort", "unique"] },
+    { "name": "Errors and logging", "elements": ["errors", "log"] },
+    { "name": "Files, I/O, and the operating system", "elements": ["bufio", "embed", "io", "os", "path"] },
+    { "name": "Archives and compression", "elements": ["archive", "compress"] },
+    { "name": "Encoding and data formats", "elements": ["encoding", "uuid"] },
+    { "name": "Cryptography and hashing", "elements": ["crypto", "hash"] },
+    { "name": "Networking and the web", "elements": ["net", "mime", "html"] },
+    { "name": "Concurrency and time", "elements": ["context", "sync", "time"] },
+    { "name": "Math and images", "elements": ["math", "image"] },
+    { "name": "Databases", "elements": ["database"] },
+    { "name": "Command-line programs", "elements": ["flag"] },
+    { "name": "Testing and diagnostics", "elements": ["testing", "debug", "expvar"] },
+    { "name": "Runtime and low-level", "elements": ["runtime", "reflect", "unsafe", "syscall", "structs", "weak", "plugin"] },
+    { "name": "Go source code and tooling", "elements": ["go"] }
+  ]
+}

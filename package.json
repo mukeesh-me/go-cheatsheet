@@ -1,0 +1,18 @@
+{
+  "name": "go-core-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "test": "node --test docs/.vitepress/theme/copy-handler.test.ts docs/.vitepress/theme/page-keys.test.ts docs/.vitepress/fence.test.ts",
+    "test:search": "node --test docs/.vitepress/search.test.ts",
+    "test:ui": "node --test docs/.vitepress/ui.test.ts"
+  },
+  "devDependencies": {
+    "minisearch": "7.2.0",
+    "vitepress": "1.6.4",
+    "vue": "3.5.46"
+  }
+}

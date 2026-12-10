@@ -1,0 +1,62 @@
+{
+  "SliceType": {
+    "anchor": "syntax/slices#slice-types"
+  },
+  "Slice": {
+    "anchor": "syntax/slices#slice-expressions"
+  },
+  "InterfaceType": {
+    "anchor": "syntax/interfaces#interface-declaration"
+  },
+  "InterfaceElem": {
+    "anchor": "syntax/interfaces#interface-declaration"
+  },
+  "MethodElem": {
+    "anchor": "syntax/interfaces#interface-declaration"
+  },
+  "MethodName": {
+    "anchor": "syntax/interfaces#interface-declaration"
+  },
+  "TypeAssertion": {
+    "anchor": "syntax/interfaces#type-assertion"
+  },
+  "TypeSwitchStmt": {
+    "anchor": "syntax/interfaces#type-switch"
+  },
+  "TypeSwitchGuard": {
+    "anchor": "syntax/interfaces#type-switch"
+  },
+  "TypeCaseClause": {
+    "anchor": "syntax/interfaces#type-switch"
+  },
+  "TypeSwitchCase": {
+    "anchor": "syntax/interfaces#type-switch"
+  },
+  "ChannelType": {
+    "anchor": "syntax/goroutines-and-channels#channel-types"
+  },
+  "GoStmt": {
+    "anchor": "syntax/goroutines-and-channels#go-statement"
+  },
+  "SendStmt": {
+    "anchor": "syntax/goroutines-and-channels#send"
+  },
+  "Channel": {
+    "anchor": "syntax/goroutines-and-channels#send"
+  },
+  "RecvExpr": {
+    "anchor": "syntax/goroutines-and-channels#receive"
+  },
+  "RecvStmt": {
+    "anchor": "syntax/goroutines-and-channels#select"
+  },
+  "SelectStmt": {
+    "anchor": "syntax/goroutines-and-channels#select"
+  },
+  "CommClause": {
+    "anchor": "syntax/goroutines-and-channels#select"
+  },
+  "CommCase": {
+    "anchor": "syntax/goroutines-and-channels#select"
+  }
+}

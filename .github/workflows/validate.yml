@@ -1,0 +1,92 @@
+# Runs every check and the site build. deploy.yml reuses this workflow.
+name: Validate
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      upload-pages:
+        description: Upload the built site as a GitHub Pages artifact.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Project site: /<repository-name>/. User site (<owner>.github.io): /.
+      # Custom domain: set the repository variable SITE_BASE to /.
+      VITEPRESS_BASE: ${{ vars.SITE_BASE || (endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name)) }}
+      # Coverage checks that may still have gaps (content not written yet) in the current
+      # phase (SPEC.md section 14). Remove a check from this list when its phase ends;
+      # from then on a gap fails the build.
+      #   Phase 1 ends: checksyntaxmap checksymbols   Phase 2 ends: checkbuiltins checkhelpers
+      GAPS_ALLOWED: checksyntaxmap checksymbols checkbuiltins checkhelpers
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/go.mod
+          # The tools module has no dependencies, so there is no go.sum to key a cache on.
+          cache: false
+
+      - name: Install Node.js dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Test the copy handler, fence formats, and page keys
+        run: npm test
+
+      - name: Build the tools
+        run: |
+          test -z "$(gofmt -l tools)" || { gofmt -l tools; echo "tools are not gofmt-formatted"; exit 1; }
+          go -C tools vet ./...
+          go -C tools build -o bin/ ./cmd/...
+
+      # Each check writes its result to results/ for the coverage page.
+      - name: Run the checks
+        run: |
+          mkdir -p results
+          status=0
+          for check in checksnippets checkentries checksyntaxmap checksymbols checkbuiltins checkhelpers; do
+            flags="-quiet"
+            case " $GAPS_ALLOWED " in *" $check "*) flags="$flags -allow-gaps" ;; esac
+            echo "::group::$check $flags"
+            tools/bin/$check $flags -json "results/$check.json" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Generate pages
+        run: |
+          tools/bin/genstdlib
+          tools/bin/gensymbols
+          tools/bin/gencoverage -from results
+
+      - name: Build site
+        run: npm run build
+
+      - name: Test search
+        run: npm run test:search
+
+      # Headless Chrome (preinstalled on the ubuntu-24.04 runner image) checks the sidebar,
+      # outline, search keys, themes, phone layout, stdlib filter, 404 page, and AA contrast.
+      - name: Test layout in a browser
+        run: npm run test:ui
+
+      - name: Upload GitHub Pages artifact
+        if: inputs.upload-pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs/.vitepress/dist
